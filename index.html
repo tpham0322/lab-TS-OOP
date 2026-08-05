@@ -7,11 +7,26 @@
 </head>
 
 <body>
-  <h1>Inventory Tracker</h1>
-  <p>Vite is working!</p>
 
-  <div id="app"></div>
+  <main class="container">
+
+    <h1>Inventory Tracker</h1>
+
+    <div class="controls">
+      <label for="sort">Sort By:</label>
+
+      <select id="sort">
+        <option value="default">Default</option>
+        <option value="name">Name</option>
+        <option value="price">Price</option>
+      </select>
+    </div>
+
+    <div id="inventory"></div>
+
+  </main>
 
   <script type="module" src="/src/main.ts"></script>
+
 </body>
 </html>
