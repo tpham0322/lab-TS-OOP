@@ -1,15 +1,23 @@
 import { PhysicalProduct } from "./models/PhysicalProduct";
+import { DigitalProduct } from "./models/DigitalProduct";
+import { calculateTax } from "./utils/taxCalculator";
 
 const laptop = new PhysicalProduct(
-  "P002",
+  "P001",
   "Laptop",
   1000,
   2.5
 );
 
-console.log(laptop.sku);
-console.log(laptop.name);
-console.log(laptop.price);
-console.log(laptop.formattedWeight);
-console.log(laptop.displayDetails());
-console.log(laptop.getPriceWithTax());
+const software = new DigitalProduct(
+  "D001",
+  "Photo Editing Software",
+  50,
+  500
+);
+
+console.log("Physical Product:");
+console.log(calculateTax(laptop));
+
+console.log("Digital Product:");
+console.log(calculateTax(software));
