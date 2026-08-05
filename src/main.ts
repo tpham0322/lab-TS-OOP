@@ -1,3 +1,4 @@
+import { Product } from "./models/Product";
 import { PhysicalProduct } from "./models/PhysicalProduct";
 import { DigitalProduct } from "./models/DigitalProduct";
 import { calculateTax } from "./utils/taxCalculator";
@@ -16,8 +17,13 @@ const software = new DigitalProduct(
   500
 );
 
-console.log("Physical Product:");
-console.log(calculateTax(laptop));
+const products: Product[] = [laptop, software];
 
-console.log("Digital Product:");
-console.log(calculateTax(software));
+for (const product of products) {
+  console.log(product.displayDetails());
+
+  const finalPrice = calculateTax(product);
+
+  console.log(`Final Price: $${finalPrice.toFixed(2)}`);
+  console.log("------------------------------");
+}
