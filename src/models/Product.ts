@@ -1,4 +1,4 @@
-export class Product {
+export abstract class Product {
   public sku: string;
   public name: string;
   public price: number;
@@ -17,7 +17,5 @@ export class Product {
     return `SKU: ${this.sku} | Name: ${this.name} | Price: $${this.price.toFixed(2)}`;
   }
 
-  getPriceWithTax(): number {
-    return this.price;
-  }
+  abstract getPriceWithTax(): number;
 }
