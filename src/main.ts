@@ -1,10 +1,12 @@
+import "./styles.css";
+
 import type { Product } from "./models/Product";
 import { PhysicalProduct } from "./models/PhysicalProduct";
 import { DigitalProduct } from "./models/DigitalProduct";
-import { calculateTax } from "./utils/taxCalculator";
+
 import {
-  sortByPrice,
-  sortByName
+  sortByName,
+  sortByPrice
 } from "./utils/productSorter";
 
 const laptop = new PhysicalProduct(
@@ -36,44 +38,79 @@ const products: Product[] = [
   software
 ];
 
-console.log("INVENTORY");
+const inventory =
+  document.querySelector<HTMLDivElement>("#inventory");
 
-for (const product of products) {
-  console.log(product.displayDetails());
+const sort =
+  document.querySelector<HTMLSelectElement>("#sort");
 
-  const finalPrice = calculateTax(product);
+function displayProducts(productsToDisplay: Product[]): void {
 
-  console.log(`Final Price: $${finalPrice.toFixed(2)}`);
+  if (!inventory) {
+    return;
+  }
+
+  inventory.innerHTML = "";
+
+  for (const product of productsToDisplay) {
+
+    const card = document.createElement("div");
+
+    card.classList.add("product-card");
+
+    let extraDetails = "";
+
+    if (product instanceof PhysicalProduct) {
+
+      extraDetails = `
+        <p>Weight: ${product.formattedWeight}</p>
+        <p>
+          Bulk Discount Price:
+          $${product.getBulkDiscountPrice().toFixed(2)}
+        </p>
+      `;
+
+    } else if (product instanceof DigitalProduct) {
+
+      extraDetails = `
+        <p>File Size: ${product.formattedFileSize}</p>
+      `;
+
+    }
+
+    card.innerHTML = `
+      <h2>${product.name}</h2>
+
+      <p>SKU: ${product.sku}</p>
+
+      <p>
+        Price: $${product.price.toFixed(2)}
+      </p>
+
+      ${extraDetails}
+
+      <p class="final-price">
+        Price with Tax:
+        $${product.getPriceWithTax().toFixed(2)}
+      </p>
+    `;
+
+    inventory.appendChild(card);
+  }
 }
 
-console.log("------------------------------");
+displayProducts(products);
 
-console.log("BULK DISCOUNT");
+sort?.addEventListener("change", () => {
 
-console.log(
-  `Laptop Bulk Price: $${laptop.getBulkDiscountPrice().toFixed(2)}`
-);
+  if (sort.value === "name") {
+    displayProducts(sortByName(products));
 
-console.log(
-  `Keyboard Bulk Price: $${keyboard.getBulkDiscountPrice().toFixed(2)}`
-);
+  } else if (sort.value === "price") {
+    displayProducts(sortByPrice(products));
 
-console.log("------------------------------");
+  } else {
+    displayProducts(products);
+  }
 
-console.log("SORTED BY PRICE");
-
-const priceSorted = sortByPrice(products);
-
-for (const product of priceSorted) {
-  console.log(`${product.name}: $${product.price.toFixed(2)}`);
-}
-
-console.log("------------------------------");
-
-console.log("SORTED BY NAME");
-
-const nameSorted = sortByName(products);
-
-for (const product of nameSorted) {
-  console.log(`${product.name}: $${product.price.toFixed(2)}`);
-}
+});
