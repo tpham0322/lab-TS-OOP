@@ -1,32 +1,58 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
   <title>Inventory Tracker</title>
 </head>
 
-<body>
+<body class="min-h-screen bg-gray-100 text-gray-900">
 
-  <main class="container">
+  <main class="mx-auto max-w-6xl px-6 py-12">
 
-    <h1>Inventory Tracker</h1>
+    <div class="mb-10">
+      <h1 class="text-4xl font-bold">
+        Inventory Tracker
+      </h1>
 
-    <div class="controls">
-      <label for="sort">Sort By:</label>
+      <p class="mt-2 text-gray-500">
+        Manage and view your products
+      </p>
+    </div>
 
-      <select id="sort">
+    <div class="mb-6 flex items-center justify-end gap-3">
+
+      <label
+        for="sort"
+        class="text-sm font-semibold text-gray-600"
+      >
+        Sort By:
+      </label>
+
+      <select
+        id="sort"
+        class="rounded-lg border border-gray-300 bg-white px-4 py-2 shadow-sm"
+      >
         <option value="default">Default</option>
         <option value="name">Name</option>
         <option value="price">Price</option>
       </select>
+
     </div>
 
-    <div id="inventory"></div>
+    <div
+      id="inventory"
+      class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+    ></div>
 
   </main>
 
   <script type="module" src="/src/main.ts"></script>
 
 </body>
+
 </html>

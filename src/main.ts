@@ -9,6 +9,7 @@ import {
   sortByPrice
 } from "./utils/productSorter";
 
+// Create products
 const laptop = new PhysicalProduct(
   "P001",
   "Laptop",
@@ -32,64 +33,99 @@ const software = new DigitalProduct(
   500
 );
 
+// Store all products in one array
 const products: Product[] = [
   laptop,
   keyboard,
   software
 ];
 
+// Get HTML elements
 const inventory =
   document.querySelector<HTMLDivElement>("#inventory");
 
 const sort =
   document.querySelector<HTMLSelectElement>("#sort");
 
+// Display products
 function displayProducts(productsToDisplay: Product[]): void {
-
   if (!inventory) {
     return;
   }
 
+  // Clear current products
   inventory.innerHTML = "";
 
   for (const product of productsToDisplay) {
-
     const card = document.createElement("div");
 
-    card.classList.add("product-card");
+    // Tailwind card styling
+    card.className =
+      "rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg";
 
     let extraDetails = "";
 
+    // Physical product information
     if (product instanceof PhysicalProduct) {
-
       extraDetails = `
-        <p>Weight: ${product.formattedWeight}</p>
         <p>
-          Bulk Discount Price:
-          $${product.getBulkDiscountPrice().toFixed(2)}
+          <span class="font-semibold text-gray-700">
+            Weight:
+          </span>
+          ${product.formattedWeight}
         </p>
+
+        <div class="mt-4 flex items-center justify-between rounded-lg border border-green-200 bg-green-50 p-3">
+          <span class="font-medium text-green-700">
+            Bulk Price
+          </span>
+
+          <strong class="text-green-700">
+            $${product.getBulkDiscountPrice().toFixed(2)}
+          </strong>
+        </div>
       `;
-
-    } else if (product instanceof DigitalProduct) {
-
-      extraDetails = `
-        <p>File Size: ${product.formattedFileSize}</p>
-      `;
-
     }
 
+    // Digital product information
+    else if (product instanceof DigitalProduct) {
+      extraDetails = `
+        <p>
+          <span class="font-semibold text-gray-700">
+            File Size:
+          </span>
+          ${product.formattedFileSize}
+        </p>
+      `;
+    }
+
+    // Product card HTML
     card.innerHTML = `
-      <h2>${product.name}</h2>
+      <h2 class="mb-5 text-xl font-bold text-gray-900">
+        ${product.name}
+      </h2>
 
-      <p>SKU: ${product.sku}</p>
+      <div class="space-y-2 text-sm text-gray-600">
 
-      <p>
-        Price: $${product.price.toFixed(2)}
-      </p>
+        <p>
+          <span class="font-semibold text-gray-700">
+            SKU:
+          </span>
+          ${product.sku}
+        </p>
 
-      ${extraDetails}
+        <p>
+          <span class="font-semibold text-gray-700">
+            Price:
+          </span>
+          $${product.price.toFixed(2)}
+        </p>
 
-      <p class="final-price">
+        ${extraDetails}
+
+      </div>
+
+      <p class="mt-5 border-t border-gray-200 pt-4 text-lg font-bold text-blue-600">
         Price with Tax:
         $${product.getPriceWithTax().toFixed(2)}
       </p>
@@ -99,18 +135,16 @@ function displayProducts(productsToDisplay: Product[]): void {
   }
 }
 
+// Display products when page loads
 displayProducts(products);
 
+// Sort products when dropdown changes
 sort?.addEventListener("change", () => {
-
   if (sort.value === "name") {
     displayProducts(sortByName(products));
-
   } else if (sort.value === "price") {
     displayProducts(sortByPrice(products));
-
   } else {
     displayProducts(products);
   }
-
 });
